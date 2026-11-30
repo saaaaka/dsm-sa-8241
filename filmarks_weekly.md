@@ -1,19 +1,18 @@
-# Filmarks 前回からの追加（2026-11-27）
+# Filmarks 前回からの追加（2026-11-30）
 
 契約中のサブスクで見放題になった、スコア3.8以上・評価20件以上の作品です（スコア順）。
 
 | 順位 | 作品 | 種類 | 作成国 | 配信 | スコア | 評価件数 |
 |---:|---|---|---|---|---:|---:|
-| 1 | [トレーラー・パーク・ボーイズ シーズン2](https://filmarks.com/dramas/351/1219) | ドラマ | カナダ | Netflix | ★4.4 | 131件 |
-| 2 | [トレーラー・パーク・ボーイズ シーズン3](https://filmarks.com/dramas/351/1220) | ドラマ | カナダ | Netflix | ★4.4 | 115件 |
-| 3 | [トレーラー・パーク・ボーイズ シーズン4](https://filmarks.com/dramas/351/1221) | ドラマ | カナダ | Netflix | ★4.4 | 108件 |
-| 4 | [トレーラー・パーク・ボーイズ シーズン5](https://filmarks.com/dramas/351/1222) | ドラマ | カナダ | Netflix | ★4.4 | 102件 |
-| 5 | [トレーラー・パーク・ボーイズ シーズン6](https://filmarks.com/dramas/351/1223) | ドラマ | カナダ | Netflix | ★4.4 | 94件 |
-| 6 | [トレーラー・パーク・ボーイズ シーズン7](https://filmarks.com/dramas/351/1224) | ドラマ | カナダ | Netflix | ★4.4 | 88件 |
-| 7 | [トレーラー・パーク・ボーイズ シーズン1](https://filmarks.com/dramas/351/1218) | ドラマ | カナダ | Netflix | ★4.3 | 249件 |
-| 8 | [トレーラー・パーク・ボーイズ シーズン8](https://filmarks.com/dramas/351/1225) | ドラマ | カナダ | Netflix | ★4.3 | 78件 |
-| 9 | [トレーラー・パーク・ボーイズ シーズン9](https://filmarks.com/dramas/351/1226) | ドラマ | カナダ | Netflix | ★4.3 | 73件 |
-| 10 | [トレーラー・パーク・ボーイズ シーズン10](https://filmarks.com/dramas/351/1227) | ドラマ | カナダ | Netflix | ★4.3 | 69件 |
-| 11 | [いつも上天気](https://filmarks.com/movies/19042) | 映画 | アメリカ | Prime Video | ★3.9 | 89件 |
-| 12 | [KUBO／クボ 二本の弦の秘密](https://filmarks.com/movies/65979) | 映画 | アメリカ | U-NEXT | ★3.8 | 17,870件 |
-| 13 | [ボックストロール](https://filmarks.com/movies/58312) | 映画 | アメリカ | U-NEXT | ★3.8 | 2,373件 |
+| 1 | [FRINGE/フリンジ <ファースト・シーズン>](https://filmarks.com/dramas/31/132) | ドラマ | アメリカ | Prime Video | ★4.1 | 3,460件 |
+| 2 | [FRINGE/フリンジ <セカンド・シーズン>](https://filmarks.com/dramas/31/133) | ドラマ | アメリカ | Prime Video | ★4.1 | 2,146件 |
+| 3 | [FRINGE/フリンジ <サード・シーズン>](https://filmarks.com/dramas/31/134) | ドラマ | アメリカ | Prime Video | ★4.1 | 1,937件 |
+| 4 | [FRINGE/フリンジ <ファイナル・シーズン>](https://filmarks.com/dramas/31/136) | ドラマ | アメリカ | Prime Video | ★4.1 | 1,678件 |
+| 5 | [長い夜](https://filmarks.com/movies/123958) | 映画 | 日本 | Prime Video | ★4.1 | 48件 |
+| 6 | [LOST　シーズン2](https://filmarks.com/dramas/225/863) | ドラマ | 不明 | Prime Video | ★4.0 | 4,413件 |
+| 7 | [FRINGE/フリンジ <フォース・シーズン>](https://filmarks.com/dramas/31/135) | ドラマ | アメリカ | Prime Video | ★4.0 | 1,726件 |
+| 8 | [LOST　シーズン3](https://filmarks.com/dramas/225/864) | ドラマ | 不明 | Prime Video | ★3.9 | 4,013件 |
+| 9 | [LOST　シーズン4](https://filmarks.com/dramas/225/865) | ドラマ | 不明 | Prime Video | ★3.9 | 3,693件 |
+| 10 | [LOST　シーズン5](https://filmarks.com/dramas/225/866) | ドラマ | 不明 | Prime Video | ★3.9 | 3,453件 |
+| 11 | [キャンパス・ドライバーズ](https://filmarks.com/dramas/18543/24814) | ドラマ | フランス | Prime Video | ★3.9 | 42件 |
+| 12 | [LOST　シーズン6＜ファイナル＞](https://filmarks.com/dramas/225/867) | ドラマ | 不明 | Prime Video | ★3.8 | 3,541件 |
