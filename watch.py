@@ -97,8 +97,10 @@ def fetch_shopify(site):
             "title": f'{p.get("vendor", "")} {p.get("title", "")}'.strip(),
             "url": f'{site["base"]}/products/{p["handle"]}',
             "price": price,
-            # published_at は再公開・再入荷で更新されるので、変わらない created_at（登録日）を使う
-            "published": p.get("created_at") or p.get("published_at") or "",
+            # DSMは商品を数日〜数週間前に登録しておき、あとで公開する。
+            # 登録日（created_at）と公開日（published_at）のどちらかが最近なら新着として扱う
+            "published": p.get("created_at") or "",
+            "published2": p.get("published_at") or "",
         }
     return items
 
@@ -220,15 +222,18 @@ RECENT_DAYS = 3  # 登録日が分かるサイトは、この日数より古い�
 
 
 def is_recent(item):
-    """公開日が分からない場合は新しいものとして扱う"""
-    if not item.get("published"):
-        return True
-    try:
-        published = datetime.datetime.fromisoformat(item["published"])
-    except ValueError:
+    """登録日・公開日のどちらかが最近なら新しい。日付が分からない場合も新しいものとして扱う"""
+    dates = [d for d in (item.get("published"), item.get("published2")) if d]
+    if not dates:
         return True
     now = datetime.datetime.now(datetime.timezone.utc)
-    return now - published <= datetime.timedelta(days=RECENT_DAYS)
+    for d in dates:
+        try:
+            if now - datetime.datetime.fromisoformat(d) <= datetime.timedelta(days=RECENT_DAYS):
+                return True
+        except ValueError:
+            return True
+    return False
 
 
 def notify(title, body, click):

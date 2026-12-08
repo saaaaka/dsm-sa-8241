@@ -2,11 +2,15 @@ name: 新着チェック
 
 on:
   schedule:
-    - cron: "*/5 * * * *"   # 5分おき（GitHubの混雑で遅れることあり）
+    # GitHubは定期実行を間引く（実際は1日1〜4回しか動いていなかった）ので、
+    # 1回の実行の中で約5時間半、5分おきにチェックし、終わったら次の回を自分で起動する。
+    # この cron は鎖が切れたときの保険。
+    - cron: "17 * * * *"
   workflow_dispatch:         # 手動でも実行できる
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: dsm-watch
@@ -15,7 +19,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,13 +27,25 @@ jobs:
           python-version: "3.12"
       - name: ブラウザを準備（ARKnets用）
         run: pip install -q playwright && python -m playwright install --with-deps chromium
-      - name: 新着を確認して通知
+      - name: 5分おきに新着を確認して通知（約5時間半）
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: python watch.py
-      - name: 確認済みリストを保存
         run: |
           git config user.name "dsm-bot"
           git config user.email "dsm-bot@users.noreply.github.com"
-          git add seen.json status.json
-          git diff --cached --quiet || (git commit -m "seen.json 更新" && (git push || (git pull --rebase -q && git push)))
+          end=$(( $(date +%s) + 330 * 60 ))
+          while true; do
+            python watch.py || echo "今回は取得失敗"
+            git add seen.json status.json
+            if ! git diff --cached --quiet; then
+              git commit -q -m "seen.json 更新"
+              for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+            fi
+            if [ "$(date +%s)" -ge "$end" ]; then break; fi
+            sleep 300
+          done
+      - name: 次の回を起動
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run watch.yml --ref main -R "$GITHUB_REPOSITORY"
